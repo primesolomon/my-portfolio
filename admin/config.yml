@@ -1,0 +1,45 @@
+backend:
+  name: github
+  repo: primesolomon/my-portfolio
+  branch: main
+  # Replace with the origin of your configured GitHub OAuth proxy.
+  base_url: https://YOUR-OAUTH-PROXY.example.com
+  auth_endpoint: auth
+
+media_folder: main/uploads
+public_folder: uploads
+
+collections:
+  - name: featured_work
+    label: Featured Work
+    files:
+      - name: works
+        label: Work Cards
+        file: main/works.json
+        fields:
+          - name: works
+            label: Work Cards
+            widget: list
+            fields:
+              - name: title
+                label: Title
+                widget: string
+              - name: image
+                label: Image
+                widget: image
+              - name: image_alt
+                label: Image Alt Text
+                widget: string
+                required: false
+              - name: year
+                label: Year
+                widget: number
+                value_type: int
+                min: 1900
+                max: 2100
+              - name: category
+                label: Category
+                widget: string
+              - name: description
+                label: Description
+                widget: text

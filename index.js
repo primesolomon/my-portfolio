@@ -90,3 +90,73 @@ function setMenu(open) {
 
 button.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', () => setMenu(false));
+
+function createWorkCard(work) {
+  const article = document.createElement('article');
+  article.className = 'work';
+
+  const image = document.createElement('img');
+  image.src = work.image;
+  image.alt = work.image_alt || work.title;
+
+  const details = document.createElement('div');
+  const title = document.createElement('h3');
+  title.textContent = work.title;
+
+  const tags = document.createElement('p');
+  tags.className = 'tags';
+
+  const year = document.createElement('span');
+  year.className = 'year';
+  year.textContent = String(work.year);
+
+  const category = document.createElement('span');
+  category.textContent = work.category;
+  tags.append(year, category);
+
+  const description = document.createElement('p');
+  description.textContent = work.description;
+
+  details.append(title, tags, description);
+  article.append(image, details);
+  return article;
+}
+
+async function loadFeaturedWorks() {
+  const workList = document.getElementById('work-list');
+  if (!workList) return;
+
+  try {
+    const response = await fetch('works.json');
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (!data || !Array.isArray(data.works)) {
+      throw new TypeError('Featured works data must contain a works array.');
+    }
+
+    const invalidWork = data.works.find((work) =>
+      !work ||
+      typeof work.title !== 'string' ||
+      typeof work.image !== 'string' ||
+      typeof work.year !== 'number' ||
+      typeof work.category !== 'string' ||
+      typeof work.description !== 'string'
+    );
+    if (invalidWork) {
+      throw new TypeError('A featured work entry is missing required fields.');
+    }
+
+    workList.replaceChildren(...data.works.map(createWorkCard));
+  } catch (error) {
+    console.error('Unable to load featured works.', error);
+    const message = document.createElement('p');
+    message.className = 'work-error';
+    message.textContent = 'Featured works are currently unavailable.';
+    workList.replaceChildren(message);
+  }
+}
+
+loadFeaturedWorks();

@@ -1,0 +1,28 @@
+{
+  "works": [
+    {
+      "title": "SokoYetu market place",
+      "image": "../Anna Frajtova.jpg",
+      "image_alt": "SokoYetu market place",
+      "year": 2026,
+      "category": "SokoYetu",
+      "description": "A web-based digital menu solution that enables customers to view available food items and prices instantly, improving convenience, transparency, and ordering efficiency."
+    },
+    {
+      "title": "Vibrant Portraits of 2020",
+      "image": "../assets/work-portrait.png",
+      "image_alt": "Vibrant Portraits of 2020",
+      "year": 2018,
+      "category": "Illustration",
+      "description": "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet."
+    },
+    {
+      "title": "36 Days of Malayalam type",
+      "image": "../assets/work-type.png",
+      "image_alt": "36 Days of Malayalam type",
+      "year": 2018,
+      "category": "Typography",
+      "description": "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet."
+    }
+  ]
+}
