@@ -1,13 +1,17 @@
 # My Portfolio
 
-## Managing featured work
+## Managing portfolio content
 
 Open `/admin/` on the deployed site and sign in with a GitHub account that can
-write to `primesolomon/my-portfolio`. Add, edit, remove, and reorder work cards
-in the Featured Work collection. Each card supports a title, image, image alt
-text, year, category, and description. Saving updates `main/works.json` and
-uploads images to `main/uploads/`; the existing card layout is rendered from
-that data automatically.
+write to `primesolomon/my-portfolio`. The Featured Work collection lets you
+add, edit, remove, and reorder work cards. Each card supports a title, image,
+image alt text, year, category, and description. Saving updates
+`main/works.json` and uploads images to `main/uploads/`.
+
+The Recent Posts collection lets you add, edit, remove, and reorder the posts
+shown on the homepage. Each post supports a title, date, category, and
+description. Saving updates `main/posts.json`. Both collections are rendered
+from their data files automatically.
 
 Before using the admin sign-in, create a site in Decap Turbo, connect it to
 `primesolomon/my-portfolio`, and replace `YOUR-TURBO-SITE-ID` in

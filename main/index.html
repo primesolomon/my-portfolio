@@ -12,7 +12,7 @@
 <body>
   <header>
     <button id="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
-    <nav id="nav">
+    <nav id="nav" class="nav">
       <a href="#works">Works</a>
       <a href="#blog"><i class="fa-solid fa-blog"></i></a>
       <a href="#contact">Contact</a>
@@ -26,7 +26,7 @@
         <h1 aria-label="Hi, I am Solomon, Software Engineer / IT Specialist">
           <span id="typing-text">Hi, I am Solomon,<br>Software Engineer / IT Specialist</span><span class="typing-cursor" aria-hidden="true"></span>
         </h1>
-        <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
+        <p class="p">Passionate Software Engineer and IT enthusiast specializing in web development, cybersecurity, and business-driven software solutions. Dedicated to creating efficient, user-friendly applications while continuously expanding technical expertise and innovation skills.</p>
         <a class="button" href="../resume.pdf" download>Resume</a>
       </div>
       <div class="avatar">
@@ -38,18 +38,7 @@
     <section class="blog" id="blog">
       <div class="wrap">
         <div class="heading"><h2>Recent posts</h2><a href="#">View all</a></div>
-        <div class="posts">
-        <article class="post">
-          <h3>Making a design system from scratch</h3>
-          <p class="meta"><span>12 Feb 2020</span><img src="../assets/divider.svg" alt=""><span>Design, Pattern</span></p>
-          <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
-        </article>
-        <article class="post">
-          <h3>Creating pixel perfect icons in Figma</h3>
-          <p class="meta"><span>12 Feb 2020</span><img src="../assets/divider.svg" alt=""><span>Figma, Icon Design</span></p>
-          <p>Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet.</p>
-        </article>
-        </div>
+        <div class="posts" id="post-list" aria-live="polite"></div>
       </div>
     </section>
 

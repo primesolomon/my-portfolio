@@ -122,6 +122,70 @@ function createWorkCard(work) {
   return article;
 }
 
+function createRecentPost(post) {
+  const article = document.createElement('article');
+  article.className = 'post';
+
+  const title = document.createElement('h3');
+  title.textContent = post.title;
+
+  const meta = document.createElement('p');
+  meta.className = 'meta';
+
+  const date = document.createElement('span');
+  date.textContent = post.date;
+
+  const divider = document.createElement('span');
+  divider.className = 'meta-divider';
+  divider.setAttribute('aria-hidden', 'true');
+
+  const category = document.createElement('span');
+  category.textContent = post.category;
+  meta.append(date, divider, category);
+
+  const description = document.createElement('p');
+  description.textContent = post.description;
+
+  article.append(title, meta, description);
+  return article;
+}
+
+async function loadRecentPosts() {
+  const postList = document.getElementById('post-list');
+  if (!postList) return;
+
+  try {
+    const response = await fetch('posts.json');
+    if (!response.ok) {
+      throw new Error(`Request failed with status ${response.status}`);
+    }
+
+    const data = await response.json();
+    if (!data || !Array.isArray(data.posts)) {
+      throw new TypeError('Recent posts data must contain a posts array.');
+    }
+
+    const invalidPost = data.posts.find((post) =>
+      !post ||
+      typeof post.title !== 'string' ||
+      typeof post.date !== 'string' ||
+      typeof post.category !== 'string' ||
+      typeof post.description !== 'string'
+    );
+    if (invalidPost) {
+      throw new TypeError('A recent post entry is missing required fields.');
+    }
+
+    postList.replaceChildren(...data.posts.map(createRecentPost));
+  } catch (error) {
+    console.error('Unable to load recent posts.', error);
+    const message = document.createElement('p');
+    message.className = 'post-error';
+    message.textContent = 'Recent posts are currently unavailable.';
+    postList.replaceChildren(message);
+  }
+}
+
 async function loadFeaturedWorks() {
   const workList = document.getElementById('work-list');
   if (!workList) return;
@@ -159,4 +223,5 @@ async function loadFeaturedWorks() {
   }
 }
 
+loadRecentPosts();
 loadFeaturedWorks();
