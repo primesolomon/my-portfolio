@@ -9,12 +9,12 @@
       "description": "A web-based digital menu solution that enables customers to view available food items and prices instantly, improving convenience, transparency, and ordering efficiency."
     },
     {
-      "title": "Vibrant Portraits of 2020",
-      "image": "../assets/work-portrait.png",
-      "image_alt": "Vibrant Portraits of 2020",
-      "year": 2018,
-      "category": "Illustration",
-      "description": "Amet minim mollit non deserunt ullamco est sit aliqua dolor do amet sint. Velit officia consequat duis enim velit mollit. Exercitation veniam consequat sunt nostrud amet."
+      "title": "School Managament System",
+      "image": "uploads/sms.jpg",
+      "image_alt": "school management system",
+      "year": 2026,
+      "category": "education",
+      "description": "A comprehensive school management system that streamlines student records, attendance tracking, academic performance monitoring, fee management, and communication between administrators, teachers, students, and parents."
     },
     {
       "title": "36 Days of Malayalam type",
