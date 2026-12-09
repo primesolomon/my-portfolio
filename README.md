@@ -32,3 +32,13 @@ Turbo site.
 See the
 [Decap Turbo setup guide](https://decapcms.org/docs/turbo-connecting-a-site/)
 for details.
+
+## Deploying the site
+
+GitHub Actions deploys the static site to GitHub Pages on pushes to `main`.
+Enable **Settings > Pages > Build and deployment > Source > GitHub Actions**
+once for this repository. The project homepage is at
+`https://primesolomon.github.io/my-portfolio/` and redirects to `/main/`.
+
+Add `https://primesolomon.github.io/my-portfolio/admin/` to the Decap Turbo
+site's allowed admin interface URLs before signing in from the deployed site.
