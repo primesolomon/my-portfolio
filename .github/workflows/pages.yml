@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html index.css index.js _site/
-          cp -- *.jpg *.jpeg *.png _site/
+          find . -maxdepth 1 -type f \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' \) -exec cp {} _site/ \;
           cp -R admin main _site/
 
       - name: Configure GitHub Pages
