@@ -91,6 +91,15 @@ function setMenu(open) {
 button.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.addEventListener('click', () => setMenu(false));
 
+function isValidProjectUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'http:' || url.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function createWorkCard(work) {
   const article = document.createElement('article');
   article.className = 'work';
@@ -118,7 +127,19 @@ function createWorkCard(work) {
   description.textContent = work.description;
 
   details.append(title, tags, description);
-  article.append(image, details);
+
+  const projectUrl = typeof work.url === 'string' ? work.url.trim() : '';
+  const cardContent = document.createElement(projectUrl ? 'a' : 'div');
+  cardContent.className = projectUrl ? 'work-link' : 'work-content';
+  if (projectUrl) {
+    cardContent.href = projectUrl;
+    cardContent.target = '_blank';
+    cardContent.rel = 'noopener noreferrer';
+    cardContent.setAttribute('aria-label', `View ${work.title} project (opens in a new tab)`);
+  }
+
+  cardContent.append(image, details);
+  article.append(cardContent);
   return article;
 }
 
@@ -207,10 +228,13 @@ async function loadFeaturedWorks() {
       typeof work.image !== 'string' ||
       typeof work.year !== 'number' ||
       typeof work.category !== 'string' ||
-      typeof work.description !== 'string'
+      typeof work.description !== 'string' ||
+      (typeof work.url !== 'undefined' &&
+        (typeof work.url !== 'string' ||
+          (work.url.trim() !== '' && !isValidProjectUrl(work.url.trim()))))
     );
     if (invalidWork) {
-      throw new TypeError('A featured work entry is missing required fields.');
+      throw new TypeError('A featured work entry is missing required fields or has an invalid project URL.');
     }
 
     workList.replaceChildren(...data.works.map(createWorkCard));

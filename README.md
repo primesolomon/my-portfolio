@@ -5,8 +5,9 @@
 Open `/admin/` on the deployed site and sign in with a GitHub account that can
 write to `primesolomon/my-portfolio`. The Featured Work collection lets you
 add, edit, remove, and reorder work cards. Each card supports a title, image,
-image alt text, year, category, and description. Saving updates
-`main/works.json` and uploads images to `main/uploads/`.
+image alt text, year, category, description, and an optional Live Project URL.
+When a URL is set, the entire card opens that project in a new tab. Saving
+updates `main/works.json` and uploads images to `main/uploads/`.
 
 The Recent Posts collection lets you add, edit, remove, and reorder the posts
 shown on the homepage. Each post supports a title, date, category, and

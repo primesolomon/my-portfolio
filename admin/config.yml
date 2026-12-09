@@ -40,6 +40,11 @@ collections:
               - name: description
                 label: Description
                 widget: text
+              - name: url
+                label: Live Project URL
+                widget: string
+                required: false
+                hint: Enter a full URL starting with https:// or http://.
   - name: recent_posts
     label: Recent Posts
     files:
