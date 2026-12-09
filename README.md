@@ -9,8 +9,22 @@ text, year, category, and description. Saving updates `main/works.json` and
 uploads images to `main/uploads/`; the existing card layout is rendered from
 that data automatically.
 
-Before using the admin sign-in, replace `YOUR-OAUTH-PROXY.example.com` in
-`admin/config.yml` with the origin of a configured GitHub OAuth proxy (for
-example, a Netlify-hosted OAuth provider). Configure the OAuth callback on
-that provider as well. Keep the OAuth client secret in the provider's secret
-settings; do not put it in this repository.
+Before using the admin sign-in, create a site in Decap Turbo, connect it to
+`primesolomon/my-portfolio`, and replace `YOUR-TURBO-SITE-ID` in
+`admin/config.yml` with the site ID shown on its Overview page. Add the
+deployed admin page URL to the site's allowed admin interface URLs. Turbo
+matches the origin (protocol, host, and port), not the `/admin/` path, so add
+the full origin only for a normal URL (for example,
+`https://primesolomon.github.io`), or `http://localhost:<port>` for local
+development.
+
+Serve the site over HTTP instead of opening `admin/index.html` with a
+`file://` URL. A `file://` page has the origin `null`, which Turbo will reject.
+After changing the allowed URLs or site ID, reload the admin page and sign in
+again. Also confirm that the Turbo site's repository is
+`primesolomon/my-portfolio` and that the GitHub account is a member of the
+Turbo site.
+
+See the
+[Decap Turbo setup guide](https://decapcms.org/docs/turbo-connecting-a-site/)
+for details.
