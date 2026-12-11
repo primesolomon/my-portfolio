@@ -23,6 +23,15 @@
       "year": 2025,
       "category": "E-Commerce",
       "description": "A modern online shopping platform that allows customers to browse products, add items to their cart, make secure purchases, and manage orders through an intuitive and user-friendly interface."
+    },
+    {
+      "title": "Personal tracker",
+      "image_alt": "Personal tracker ",
+      "year": 2026,
+      "category": "Ai assistant",
+      "url": "https://virtualcampus.kcau.ac.ke/",
+      "image": "uploads/96ebbc51251cd2f00fc7613ccb834aad.jpg",
+      "description": "An ai assistant and also a personal friend to track your habits and help u achieve your personal goals and bring procrastination to a halt with a prior event planning "
     }
   ]
 }
