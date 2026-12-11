@@ -41,7 +41,7 @@ h1 { font-size: clamp(32px, 5vw, 44px); line-height: 1.36; }
 .heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
 .heading a { color: #00a8cc; }
 .posts { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; }
-.post { background: #fff; border-radius: 4px; padding: 20px 24px; }
+.post { background: #e5e5e5; border-radius: 4px; padding: 20px 24px; }
 .post h3 { font-size: 26px; min-height: 85px; margin-bottom: 18px; }
 .meta { display: flex; flex-wrap: wrap; gap: 8px clamp(8px, 2vw, 28px); align-items: center; font-size: clamp(14px, 2.3vw, 18px); margin-bottom: 18px; }
 .meta-divider { width: 1px; height: 1em; background: currentColor; }

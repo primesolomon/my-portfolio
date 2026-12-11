@@ -199,7 +199,7 @@ async function loadRecentPosts() {
 
     postList.replaceChildren(...data.posts.map(createRecentPost));
   } catch (error) {
-    console.error('Unable to load recent posts.', error);
+    console.error('Unable to load recent posts. - index.js:202', error);
     const message = document.createElement('p');
     message.className = 'post-error';
     message.textContent = 'Recent posts are currently unavailable.';
@@ -239,7 +239,7 @@ async function loadFeaturedWorks() {
 
     workList.replaceChildren(...data.works.map(createWorkCard));
   } catch (error) {
-    console.error('Unable to load featured works.', error);
+    console.error('Unable to load featured works. - index.js:242', error);
     const message = document.createElement('p');
     message.className = 'work-error';
     message.textContent = 'Featured works are currently unavailable.';
